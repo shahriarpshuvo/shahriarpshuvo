@@ -5,7 +5,7 @@
 <a href="https://www.linkedin.com/in/shahriarpshuvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" height="46" alt="LinkedIn"></picture></a>
 <a href="https://x.com/shahriarpshuvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img src="assets/link-x-light.svg" height="46" alt="X"></picture></a>
 <a href="https://github.com/shahriarpshuvo?tab=followers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-followers-dark.svg"><img src="assets/link-followers-light.svg" height="46" alt="Followers"></picture></a>
-<a href="https://uplayer.agency/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-contact-dark.svg"><img src="assets/link-contact-light.svg" height="46" alt="Contact me"></picture></a>
+<a href="https://cal.com/shahriarpshuvo/30min"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-call-dark.svg"><img src="assets/link-call-light.svg" height="46" alt="Book a Call"></picture></a>
 
 <picture><source media="(max-width: 600px)" srcset="assets/dashboard-small.svg"><img src="assets/dashboard.svg" width="100%" alt="My GitHub activity in the last year: total contributions, current streak, contributions per week and the average per weekday"></picture>
 

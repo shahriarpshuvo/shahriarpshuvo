@@ -22,7 +22,8 @@ const projects = [
   ["mindantic/claude-plugins", "claude-plugins", "A plugin marketplace for Claude Code, from writing to outreach.", "Claude Code", "#d97757"],
 ];
 
-const rowButton = 137;
+const rowButton = 133;
+const rowGap = 4;
 const links = [
   ["website", "Website", "l:globe", site],
   ["blog", "Blog", "l:pen-line", `${site}/blogs`],
@@ -105,7 +106,7 @@ function drawButton(color, label, name, tint, solid, full) {
   const left = (width - natural) / 2;
   const front = solid ? "#14150f" : color.ink;
   const back = solid ? `<rect width="${width}" height="38" rx="8" fill="#e7f872"/>` : `<rect x=".5" y=".5" width="${width - 1}" height="37" rx="8" fill="${color.chip}" stroke="${color.line}" stroke-dasharray="4 3"/>`;
-  return svg(full ?? width + 2, 46, label, ["bold"], `${back}${icon(name, left.toFixed(1), 11, 16, tint ?? front)}${text((left + 24).toFixed(1), 24, size, "bold", front, label)}`);
+  return svg(solid ? width : width + (full ? rowGap : 2), 46, label, ["bold"], `${back}${icon(name, left.toFixed(1), 11, 16, tint ?? front)}${text((left + 24).toFixed(1), 24, size, "bold", front, label)}`);
 }
 
 function drawPost(color, post) {
@@ -243,7 +244,7 @@ const section = (readme, name, content) => readme.replace(new RegExp(`(<!-- ${na
 writeFileSync("assets/header.svg", drawHeader(846, 300, false));
 writeFileSync("assets/header-small.svg", drawHeader(412, 352, true));
 for (const [name, label, mark] of links) save(`link-${name}`, (color) => drawButton(color, label, mark, name === "linkedin" ? "#378fe9" : undefined, false, rowButton));
-save("link-contact", (color) => drawButton(color, "Contact me", "l:mail", undefined, true, rowButton));
+save("link-call", (color) => drawButton(color, "Book a Call", "l:calendar", undefined, true, rowButton + rowGap));
 for (const [name, label, tint] of tools) save(`tool-${name}`, (color) => drawButton(color, label, name, tint));
 projects.forEach((project, index) => save(`project-${index + 1}`, (color) => drawProject(color, project)));
 
