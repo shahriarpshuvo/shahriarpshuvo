@@ -1,13 +1,13 @@
-<picture><source media="(max-width: 600px)" srcset="assets/header-small.svg"><img src="assets/header.svg" width="100%" alt="Shahriar P. Shuvo. I blend design, engineering and AI into products people like to use. Founder and CEO of UpLayer, senior frontend engineer in Dhaka, Bangladesh. Contributor to Diabic, ShotMark and Pairceive. Previously at Agora, TigerData and ShareTrip."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/header-small.svg"><img src="assets/header.svg" width="100%" alt="Shahriar P. Shuvo. I blend design, engineering and AI into products people like to use. Founder and CEO of UpLayer, senior frontend engineer in Dhaka, Bangladesh. Contributor to Diabic, ShotMark, Pairceive and Traversy Media. Previously at Agora, TigerData and ShareTrip."></picture>
 
 <a href="https://shuvo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-website-dark.svg"><img src="assets/link-website-light.svg" height="46" alt="Website"></picture></a>
 <a href="https://shuvo.dev/blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-blog-dark.svg"><img src="assets/link-blog-light.svg" height="46" alt="Blog"></picture></a>
 <a href="https://www.linkedin.com/in/shahriarpshuvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" height="46" alt="LinkedIn"></picture></a>
 <a href="https://x.com/shahriarpshuvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img src="assets/link-x-light.svg" height="46" alt="X"></picture></a>
 <a href="https://github.com/shahriarpshuvo?tab=followers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-followers-dark.svg"><img src="assets/link-followers-light.svg" height="46" alt="Followers"></picture></a>
-<a href="https://github.com/shahriarpshuvo/tymbloc"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-star-dark.svg"><img src="assets/link-star-light.svg" height="46" alt="Star Tymbloc"></picture></a>
+<a href="https://uplayer.agency/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-contact-dark.svg"><img src="assets/link-contact-light.svg" height="46" alt="Contact me"></picture></a>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/dashboard-small-dark.svg"><source media="(max-width: 600px)" srcset="assets/dashboard-small-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.svg"><img src="assets/dashboard-light.svg" width="100%" alt="My GitHub activity in the last year: total contributions, current streak, contributions per week and the average per weekday"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/dashboard-small.svg"><img src="assets/dashboard.svg" width="100%" alt="My GitHub activity in the last year: total contributions, current streak, contributions per week and the average per weekday"></picture>
 
 <sub>Most of this work is in private repositories. <a href="build.mjs">One script</a> redraws everything here once a day.</sub>
 

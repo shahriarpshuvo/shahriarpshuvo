@@ -22,6 +22,7 @@ const projects = [
   ["mindantic/claude-plugins", "claude-plugins", "A plugin marketplace for Claude Code, from writing to outreach.", "Claude Code", "#d97757"],
 ];
 
+const rowButton = 137;
 const links = [
   ["website", "Website", "l:globe", site],
   ["blog", "Blog", "l:pen-line", `${site}/blogs`],
@@ -71,7 +72,7 @@ function save(name, draw) {
 function drawHeader(width, height, small) {
   const left = small ? 24 : 40;
   const places = [["agora", "Agora", "#00c2ff"], ["tiger", "TigerData", "#e7f872"], ["sharetrip", "ShareTrip", "#1882ff"]];
-  const top = small ? 280 : 246;
+  const top = small ? 300 : 246;
   let x = left;
   let previous = "";
   if (!small) {
@@ -85,8 +86,8 @@ function drawHeader(width, height, small) {
     x += size + 8;
   }
   const lines = small
-    ? [["serif", 30, "#ffffff", 124, "Shahriar P. Shuvo"], ["sans", 16, "#e6e7df", 158, "I blend design, engineering and AI"], ["sans", 16, "#e6e7df", 180, "into products people like to use."], ["sans", 14, "#b9bab0", 214, "Founder and CEO of UpLayer"], ["sans", 14, "#b9bab0", 234, "Senior frontend engineer, Dhaka"], ["sans", 14, "#b9bab0", 254, "Contributor to Diabic, ShotMark and Pairceive"]]
-    : [["serif", 46, "#ffffff", 136, "Shahriar P. Shuvo"], ["sans", 19, "#e6e7df", 170, "I blend design, engineering and AI into products people like to use."], ["sans", 15, "#b9bab0", 200, "Founder and CEO of UpLayer, senior frontend engineer in Dhaka, Bangladesh"], ["sans", 15, "#b9bab0", 222, "Contributor to Diabic, ShotMark and Pairceive"]];
+    ? [["serif", 30, "#ffffff", 124, "Shahriar P. Shuvo"], ["sans", 16, "#e6e7df", 158, "I blend design, engineering and AI"], ["sans", 16, "#e6e7df", 180, "into products people like to use."], ["sans", 14, "#b9bab0", 214, "Founder and CEO of UpLayer"], ["sans", 14, "#b9bab0", 234, "Senior frontend engineer, Dhaka"], ["sans", 14, "#b9bab0", 254, "Contributor to Diabic, ShotMark,"], ["sans", 14, "#b9bab0", 274, "Pairceive and Traversy Media"]]
+    : [["serif", 46, "#ffffff", 136, "Shahriar P. Shuvo"], ["sans", 19, "#e6e7df", 170, "I blend design, engineering and AI into products people like to use."], ["sans", 15, "#b9bab0", 200, "Founder and CEO of UpLayer, senior frontend engineer in Dhaka, Bangladesh"], ["sans", 15, "#b9bab0", 222, "Contributor to Diabic, ShotMark, Pairceive and Traversy Media"]];
   return svg(width, height, "Shahriar P. Shuvo. I blend design, engineering and AI into products people like to use.", ["serif", "sans", "bold"], `
 <style>.fog{animation:drift 26s ease-in-out infinite alternate}.late{animation-duration:38s;animation-direction:alternate-reverse}@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(120px)}}@media(prefers-reduced-motion:reduce){.fog{animation:none}}</style>
 <defs><clipPath id="edge"><rect width="${width}" height="${height}" rx="12"/></clipPath><linearGradient id="shade" x2="1"><stop stop-color="#14150f" stop-opacity=".62"/><stop offset="1" stop-color="#14150f" stop-opacity=".08"/></linearGradient><radialGradient id="mist"><stop stop-color="#f4f5ee" stop-opacity=".2"/><stop offset="1" stop-color="#f4f5ee" stop-opacity="0"/></radialGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e7f872" stroke-opacity=".12" stroke-dasharray="3 3"/></pattern></defs>
@@ -97,12 +98,14 @@ function drawHeader(width, height, small) {
 ${lines.map(([face, size, fill, y, value]) => text(left, y, size, face, fill, value)).join("")}${previous}`);
 }
 
-function drawButton(color, label, name, tint, solid) {
-  const size = measure(label, 15, "bold");
-  const width = Math.ceil(size + 50);
+function drawButton(color, label, name, tint, solid, full) {
+  const size = full ? 14 : 15;
+  const natural = measure(label, size, "bold") + 24;
+  const width = full ?? Math.ceil(natural + 26);
+  const left = (width - natural) / 2;
   const front = solid ? "#14150f" : color.ink;
   const back = solid ? `<rect width="${width}" height="38" rx="8" fill="#e7f872"/>` : `<rect x=".5" y=".5" width="${width - 1}" height="37" rx="8" fill="${color.chip}" stroke="${color.line}" stroke-dasharray="4 3"/>`;
-  return svg(width + 2, 46, label, ["bold"], `${back}${icon(name, 13, 11, 16, tint ?? front)}${text(37, 24, 15, "bold", front, label)}`);
+  return svg(full ?? width + 2, 46, label, ["bold"], `${back}${icon(name, left.toFixed(1), 11, 16, tint ?? front)}${text((left + 24).toFixed(1), 24, size, "bold", front, label)}`);
 }
 
 function drawPost(color, post) {
@@ -117,98 +120,61 @@ function drawProject(color, [, name, about, kind, tint]) {
   return svg(416, 146, `${name}: ${about}`, ["serif", "sans"], `${frame(409, 136, color)}${text(24, 40, 19, "serif", color.ink, name)}${lines.map((line, index) => text(24, 66 + index * 21, 15, "sans", color.soft, line)).join("")}<circle cx="29" cy="112" r="5" fill="${tint}"/>${text(42, 117, 13, "sans", color.soft, kind)}${icon("l:arrow-up-right", 369, 26, 16, color.soft)}`);
 }
 
-function drawDashboard(color, data) {
-  const width = 846;
-  const height = 348;
-  const left = 32;
+function drawDashboard(color, data, small) {
+  const layout = small
+    ? { width: 400, height: 166, left: 18, value: 16, label: 11, title: 11, axis: 10, columns: [0, 104, 196, 290], cut: 58, plot: 226, divider: 262, side: 280 }
+    : { width: 846, height: 246, left: 28, value: 22, label: 13, title: 13, axis: 11, columns: [0, 200, 400, 600], cut: 78, plot: 540, divider: 594, side: 620 };
+  const { width, height, left, cut, plot, side } = layout;
   const stats = [
-    [number(data.total), "contributions in a year"],
-    [number(data.streak), "days in a row"],
-    [`${data.active} of ${data.days}`, "days with work"],
-    [number(data.busiest), "in the busiest week"],
+    [number(data.total), small ? "in a year" : "contributions in a year"],
+    [number(data.streak), small ? "day streak" : "days in a row"],
+    [small ? number(data.active) : `${data.active} of ${data.days}`, small ? "active days" : "days with work"],
+    [number(data.busiest), small ? "best week" : "in the busiest week"],
   ];
   const statMarkup = stats
     .map(([value, label], index) => {
-      const x = left + index * 200;
-      const y = 60;
-      return text(x, y, 30, "serif", index ? color.ink : color.accent, value) + text(x, y + 24, 14, "sans", color.soft, label);
+      const x = left + layout.columns[index];
+      const y = small ? 28 : 38;
+      return text(x, y, layout.value, "serif", index ? color.ink : color.accent, value) + text(x, y + layout.label + 5, layout.label, "sans", color.soft, label);
     })
     .join("");
-  const cut = 112;
-  const plot = 528;
-  const base = cut + 184;
-  const tall = 124;
+  const base = height - (small ? 28 : 34);
+  const tall = small ? 46 : 92;
+  const gap = small ? 1 : 2;
   const step = plot / data.weeks.length;
   const bars = data.weeks
     .map((week, index) => {
       const size = week.total ? Math.max(2, (week.total / data.busiest) * tall) : 1;
       const fill = index === data.weeks.length - 1 ? color.now : color.bar;
-      return `<rect x="${(left + index * step).toFixed(1)}" y="${(base - size).toFixed(1)}" width="${(step - 2).toFixed(1)}" height="${size.toFixed(1)}" rx="1" fill="${fill}"/>`;
+      return `<rect x="${(left + index * step).toFixed(1)}" y="${(base - size).toFixed(1)}" width="${(step - gap).toFixed(1)}" height="${size.toFixed(1)}" fill="${fill}"/>`;
     })
     .join("");
   const months = data.weeks
     .map((week, index) => ({ index, name: month(week.start), changed: index && month(week.start) !== month(data.weeks[index - 1].start) }))
     .filter((entry) => entry.changed && entry.index < data.weeks.length - 2)
-    .map((entry) => text((left + entry.index * step).toFixed(1), base + 22, 12, "sans", color.soft, entry.name))
-    .join("");
-  const side = 620;
-  const first = cut + 46;
-  const most = Math.max(...data.weekdays.map((day) => day.average));
-  const rows = data.weekdays
-    .map((day, index) => {
-      const y = first + index * 21;
-      const size = Math.max(2, (day.average / most) * 118);
-      return `${text(side, y + 11, 12, "sans", color.soft, day.name)}<rect x="${side + 38}" y="${y}" width="${size.toFixed(1)}" height="13" rx="2" fill="${color.bar}"/>${text((side + 46 + size).toFixed(1), y + 11, 12, "sans", color.ink, number(day.average))}`;
-    })
-    .join("");
-  const legend = left + plot - 106;
-  const rule = `stroke="${color.line}" stroke-dasharray="4 3"`;
-  return svg(width, height, `${stats[0][0]} GitHub contributions in the last year, with a streak of ${data.streak} days`, ["serif", "sans", "bold"], `${frame(width, height, color)}${statMarkup}
-<line x1="0" x2="${width}" y1="${cut}" y2="${cut}" ${rule}/>${text(left, cut + 31, 14, "bold", color.ink, "Contributions per week")}<rect x="${legend}" y="${cut + 21}" width="10" height="10" rx="2" fill="${color.now}"/>${text(legend + 16, cut + 30, 12, "sans", color.soft, "This week so far")}${bars}<line x1="${left}" x2="${left + plot}" y1="${base + 0.5}" y2="${base + 0.5}" stroke="${color.line}"/>${months}
-<line x1="590" x2="590" y1="${cut}" y2="${height}" ${rule}/>${text(side, cut + 31, 14, "bold", color.ink, "Average per weekday")}${rows}`);
-}
-
-function drawSmallDashboard(color, data) {
-  const width = 360;
-  const height = 172;
-  const left = 18;
-  const base = 142;
-  const tall = 44;
-  const rule = `stroke="${color.line}" stroke-dasharray="4 3"`;
-  const stats = [
-    [number(data.total), "in a year", 0],
-    [number(data.streak), "day streak", 92],
-    [number(data.active), "active days", 172],
-    [number(data.busiest), "best week", 258],
-  ];
-  const statMarkup = stats
-    .map(([value, label, x], index) => text(left + x, 31, 18, "serif", index ? color.ink : color.accent, value) + text(left + x, 47, 12, "sans", color.soft, label))
-    .join("");
-  const step = 196 / data.weeks.length;
-  const bars = data.weeks
-    .map((week, index) => {
-      const size = week.total ? Math.max(2, (week.total / data.busiest) * tall) : 1;
-      const fill = index === data.weeks.length - 1 ? color.now : color.bar;
-      return `<rect x="${(left + index * step).toFixed(1)}" y="${(base - size).toFixed(1)}" width="${(step - 1).toFixed(1)}" height="${size.toFixed(1)}" fill="${fill}"/>`;
-    })
-    .join("");
-  const months = data.weeks
-    .map((week, index) => ({ index, name: month(week.start), changed: index && month(week.start) !== month(data.weeks[index - 1].start) }))
-    .filter((entry) => entry.changed && entry.index < data.weeks.length - 5)
-    .filter((entry, index) => index % 3 === 0)
-    .map((entry) => text((left + entry.index * step).toFixed(1), base + 15, 11, "sans", color.soft, entry.name))
+    .filter((entry, index) => !small || index % 2 === 0)
+    .map((entry) => text((left + entry.index * step).toFixed(1), base + 16, layout.axis, "sans", color.soft, entry.name))
     .join("");
   const most = Math.max(...data.weekdays.map((day) => day.average));
-  const days = data.weekdays
+  const weekdays = data.weekdays
     .map((day, index) => {
-      const x = 246 + index * 14;
-      const size = Math.max(2, (day.average / most) * tall);
-      return `<rect x="${x}" y="${(base - size).toFixed(1)}" width="10" height="${size.toFixed(1)}" rx="1" fill="${color.bar}"/>${text(x + 5, base + 15, 11, "sans", color.soft, day.name[0], 'text-anchor="middle"')}`;
+      if (small) {
+        const x = side + index * 15;
+        const size = Math.max(2, (day.average / most) * tall);
+        return `<rect x="${x}" y="${(base - size).toFixed(1)}" width="11" height="${size.toFixed(1)}" rx="1" fill="${color.bar}"/>${text(x + 5.5, base + 16, layout.axis, "sans", color.soft, day.name[0], 'text-anchor="middle"')}`;
+      }
+      const y = cut + 40 + index * 17;
+      const size = Math.max(2, (day.average / most) * 128);
+      return `${text(side, y + 9, layout.axis, "sans", color.soft, day.name)}<rect x="${side + 32}" y="${y}" width="${size.toFixed(1)}" height="10" rx="2" fill="${color.bar}"/>${text((side + 39 + size).toFixed(1), y + 9, layout.axis, "sans", color.ink, number(day.average))}`;
     })
     .join("");
+  const title = cut + (small ? 20 : 26);
+  const legend = left + plot - measure("This week", layout.axis, "sans") - 2;
+  const rule = `stroke="${color.line}" stroke-dasharray="4 3"`;
   return svg(width, height, `${stats[0][0]} GitHub contributions in the last year, with a streak of ${data.streak} days`, ["serif", "sans", "bold"], `${frame(width, height, color)}${statMarkup}
-<line x1="0" x2="${width}" y1="60" y2="60" ${rule}/><line x1="230" x2="230" y1="60" y2="${height}" ${rule}/>
-${text(left, 81, 12, "bold", color.ink, "Per week")}<rect x="143" y="72" width="9" height="9" rx="2" fill="${color.now}"/>${text(157, 81, 11, "sans", color.soft, "This week")}${bars}${months}${text(246, 81, 12, "bold", color.ink, "Per weekday")}${days}`);
+<line x1="0" x2="${width}" y1="${cut}" y2="${cut}" ${rule}/><line x1="${layout.divider}" x2="${layout.divider}" y1="${cut}" y2="${height}" ${rule}/>
+${text(left, title, layout.title, "bold", color.ink, small ? "Per week" : "Contributions per week")}<rect x="${(legend - 13).toFixed(1)}" y="${title - 8}" width="8" height="8" rx="2" fill="${color.now}"/>${text(legend.toFixed(1), title, layout.axis, "sans", color.soft, "This week")}${bars}${months}
+${text(side, title, layout.title, "bold", color.ink, small ? "Per weekday" : "Average per weekday")}${weekdays}`);
 }
 
 const month = (date) => new Date(`${date}T00:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
@@ -275,16 +241,16 @@ const card = (name, url, alt) => `<a href="${url}">${picture(name, 416, alt)}</a
 const section = (readme, name, content) => readme.replace(new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`), (_, open, close) => `${open}\n${content}\n${close}`);
 
 writeFileSync("assets/header.svg", drawHeader(846, 300, false));
-writeFileSync("assets/header-small.svg", drawHeader(412, 332, true));
-for (const [name, label, mark] of links) save(`link-${name}`, (color) => drawButton(color, label, mark, name === "linkedin" ? "#378fe9" : undefined));
-save("link-star", (color) => drawButton(color, "Star Tymbloc", "l:star", undefined, true));
+writeFileSync("assets/header-small.svg", drawHeader(412, 352, true));
+for (const [name, label, mark] of links) save(`link-${name}`, (color) => drawButton(color, label, mark, name === "linkedin" ? "#378fe9" : undefined, false, rowButton));
+save("link-contact", (color) => drawButton(color, "Contact me", "l:mail", undefined, true, rowButton));
 for (const [name, label, tint] of tools) save(`tool-${name}`, (color) => drawButton(color, label, name, tint));
 projects.forEach((project, index) => save(`project-${index + 1}`, (color) => drawProject(color, project)));
 
 const activity = await loadActivity();
-save("dashboard", (color) => drawDashboard(color, activity));
-save("dashboard-small", (color) => drawSmallDashboard(color, activity));
-save("link-followers", (color) => drawButton(color, `${number(activity.followers)} followers`, "l:users"));
+writeFileSync("assets/dashboard.svg", drawDashboard(themes.dark, activity, false));
+writeFileSync("assets/dashboard-small.svg", drawDashboard(themes.dark, activity, true));
+save("link-followers", (color) => drawButton(color, `${number(activity.followers)} followers`, "l:users", undefined, false, rowButton));
 
 let readme = readFileSync("README.md", "utf8");
 readme = section(readme, "projects", projects.map(([repo, name, about], index) => card(`project-${index + 1}`, `https://github.com/${repo}`, `${name}: ${about}`)).join("\n"));
