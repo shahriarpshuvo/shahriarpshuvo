@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 600px)" srcset="assets/header-small.svg"><img src="assets/header.svg" width="100%" alt="Shahriar P. Shuvo. I blend design, engineering and AI into products people like to use. Senior frontend engineer and founder of Mindantic, based in Dhaka, Bangladesh. Previously at Agora, TigerData and ShareTrip."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/header-small.svg"><img src="assets/header.svg" width="100%" alt="Shahriar P. Shuvo. I blend design, engineering and AI into products people like to use. Founder and CEO of UpLayer, senior frontend engineer in Dhaka, Bangladesh. Contributor to Diabic, ShotMark and Pairceive. Previously at Agora, TigerData and ShareTrip."></picture>
 
 <a href="https://shuvo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-website-dark.svg"><img src="assets/link-website-light.svg" height="46" alt="Website"></picture></a>
 <a href="https://shuvo.dev/blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-blog-dark.svg"><img src="assets/link-blog-light.svg" height="46" alt="Blog"></picture></a>

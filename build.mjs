@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const login = "shahriarpshuvo";
 const site = "https://shuvo.dev";
 const { fonts, widths } = JSON.parse(readFileSync("source/type.json", "utf8"));
+const companies = JSON.parse(readFileSync("source/companies.json", "utf8"));
 const icons = JSON.parse(readFileSync("source/icons.json", "utf8"));
 const hero = readFileSync("source/hero.jpg").toString("base64");
 const logo = readFileSync("source/logo.svg", "utf8");
@@ -69,22 +70,23 @@ function save(name, draw) {
 
 function drawHeader(width, height, small) {
   const left = small ? 24 : 40;
-  const places = [["Agora", "#00c2ff", "#14150f"], ["TigerData", "#14150f", "#e7f872"], ["ShareTrip", "#1a7cff", "#ffffff"]];
-  const top = small ? 264 : 226;
+  const places = [["agora", "Agora", "#00c2ff"], ["tiger", "TigerData", "#e7f872"], ["sharetrip", "ShareTrip", "#1882ff"]];
+  const top = small ? 280 : 246;
   let x = left;
   let previous = "";
   if (!small) {
-    previous = text(x, top + 17, 15, "sans", "#d5d6ce", "Previously at");
+    previous = text(x, top + 18, 15, "sans", "#d5d6ce", "Previously at");
     x += measure("Previously at", 15, "sans") + 10;
   }
-  for (const [name, back, front] of places) {
-    const size = measure(name, 14, "bold") + 18;
-    previous += `<rect x="${x.toFixed(1)}" y="${top}" width="${size.toFixed(1)}" height="25" rx="5" fill="${back}"/>${text((x + 9).toFixed(1), top + 17, 14, "bold", front, name)}`;
+  for (const [mark, name, tint] of places) {
+    const [box, shape] = companies[mark];
+    const size = measure(name, 14, "bold") + 45;
+    previous += `<rect x="${x.toFixed(1)}" y="${top - 2}" width="${size.toFixed(1)}" height="30" rx="6" fill="#14150f"/><svg x="${(x + 10).toFixed(1)}" y="${top + 4}" width="18" height="18" viewBox="${box}" fill="${tint}">${shape}</svg>${text((x + 35).toFixed(1), top + 18, 14, "bold", "#ffffff", name)}`;
     x += size + 8;
   }
   const lines = small
-    ? [["serif", 30, "#ffffff", 124, "Shahriar P. Shuvo"], ["sans", 16, "#e6e7df", 158, "I blend design, engineering and AI"], ["sans", 16, "#e6e7df", 180, "into products people like to use."], ["sans", 14, "#b9bab0", 214, "Senior frontend engineer"], ["sans", 14, "#b9bab0", 234, "Founder of Mindantic, Dhaka"]]
-    : [["serif", 46, "#ffffff", 136, "Shahriar P. Shuvo"], ["sans", 19, "#e6e7df", 170, "I blend design, engineering and AI into products people like to use."], ["sans", 15, "#b9bab0", 200, "Senior frontend engineer and founder of Mindantic, based in Dhaka, Bangladesh"]];
+    ? [["serif", 30, "#ffffff", 124, "Shahriar P. Shuvo"], ["sans", 16, "#e6e7df", 158, "I blend design, engineering and AI"], ["sans", 16, "#e6e7df", 180, "into products people like to use."], ["sans", 14, "#b9bab0", 214, "Founder and CEO of UpLayer"], ["sans", 14, "#b9bab0", 234, "Senior frontend engineer, Dhaka"], ["sans", 14, "#b9bab0", 254, "Contributor to Diabic, ShotMark and Pairceive"]]
+    : [["serif", 46, "#ffffff", 136, "Shahriar P. Shuvo"], ["sans", 19, "#e6e7df", 170, "I blend design, engineering and AI into products people like to use."], ["sans", 15, "#b9bab0", 200, "Founder and CEO of UpLayer, senior frontend engineer in Dhaka, Bangladesh"], ["sans", 15, "#b9bab0", 222, "Contributor to Diabic, ShotMark and Pairceive"]];
   return svg(width, height, "Shahriar P. Shuvo. I blend design, engineering and AI into products people like to use.", ["serif", "sans", "bold"], `
 <style>.fog{animation:drift 26s ease-in-out infinite alternate}.late{animation-duration:38s;animation-direction:alternate-reverse}@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(120px)}}@media(prefers-reduced-motion:reduce){.fog{animation:none}}</style>
 <defs><clipPath id="edge"><rect width="${width}" height="${height}" rx="12"/></clipPath><linearGradient id="shade" x2="1"><stop stop-color="#14150f" stop-opacity=".62"/><stop offset="1" stop-color="#14150f" stop-opacity=".08"/></linearGradient><radialGradient id="mist"><stop stop-color="#f4f5ee" stop-opacity=".2"/><stop offset="1" stop-color="#f4f5ee" stop-opacity="0"/></radialGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e7f872" stroke-opacity=".12" stroke-dasharray="3 3"/></pattern></defs>
@@ -272,8 +274,8 @@ const picture = (name, width, alt) => `<picture><source media="(prefers-color-sc
 const card = (name, url, alt) => `<a href="${url}">${picture(name, 416, alt)}</a>`;
 const section = (readme, name, content) => readme.replace(new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`), (_, open, close) => `${open}\n${content}\n${close}`);
 
-writeFileSync("assets/header.svg", drawHeader(846, 280, false));
-writeFileSync("assets/header-small.svg", drawHeader(412, 312, true));
+writeFileSync("assets/header.svg", drawHeader(846, 300, false));
+writeFileSync("assets/header-small.svg", drawHeader(412, 332, true));
 for (const [name, label, mark] of links) save(`link-${name}`, (color) => drawButton(color, label, mark, name === "linkedin" ? "#378fe9" : undefined));
 save("link-star", (color) => drawButton(color, "Star Tymbloc", "l:star", undefined, true));
 for (const [name, label, tint] of tools) save(`tool-${name}`, (color) => drawButton(color, label, name, tint));
