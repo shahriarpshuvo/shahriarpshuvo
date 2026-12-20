@@ -1,15 +1,15 @@
-# Shahriar P. Shuvo
+<picture><source media="(max-width: 600px)" srcset="assets/header-small.svg"><img src="assets/header.svg" width="100%" alt="Shahriar P. Shuvo. I blend design, engineering and AI into products people like to use. Senior frontend engineer and founder of Mindantic, based in Dhaka, Bangladesh. Previously at Agora, TigerData and ShareTrip."></picture>
 
-I design and build web products, native Mac apps and tools for working with AI. Senior frontend engineer, founder of [Mindantic](https://mindantic.com), based in Dhaka, Bangladesh. Previously at Agora, TigerData and ShareTrip.
+<a href="https://shuvo.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-website-dark.svg"><img src="assets/link-website-light.svg" height="46" alt="Website"></picture></a>
+<a href="https://shuvo.dev/blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-blog-dark.svg"><img src="assets/link-blog-light.svg" height="46" alt="Blog"></picture></a>
+<a href="https://www.linkedin.com/in/shahriarpshuvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" height="46" alt="LinkedIn"></picture></a>
+<a href="https://x.com/shahriarpshuvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img src="assets/link-x-light.svg" height="46" alt="X"></picture></a>
+<a href="https://github.com/shahriarpshuvo?tab=followers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-followers-dark.svg"><img src="assets/link-followers-light.svg" height="46" alt="Followers"></picture></a>
+<a href="https://github.com/shahriarpshuvo/tymbloc"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-star-dark.svg"><img src="assets/link-star-light.svg" height="46" alt="Star Tymbloc"></picture></a>
 
-[Website](https://shuvo.dev) &nbsp; [X](https://x.com/shahriarpshuvo) &nbsp; [LinkedIn](https://www.linkedin.com/in/shahriarpshuvo)
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/dashboard-small-dark.svg"><source media="(max-width: 600px)" srcset="assets/dashboard-small-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.svg"><img src="assets/dashboard-light.svg" width="100%" alt="My GitHub activity in the last year: total contributions, current streak, contributions per week and the average per weekday"></picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.svg">
-  <img src="assets/dashboard-light.svg" width="100%" alt="My GitHub activity in the last year: total contributions, current streak, contributions per week and the average per weekday">
-</picture>
-
-<sub>Most of this work is in private repositories. A GitHub Action redraws the picture every day with <a href="dashboard.mjs">one small script</a>.</sub>
+<sub>Most of this work is in private repositories. <a href="build.mjs">One script</a> redraws everything here once a day.</sub>
 
 ## Tymbloc
 
@@ -17,20 +17,45 @@ I design and build web products, native Mac apps and tools for working with AI. 
 
 A free, open source planner for the Mac menu bar. Plan the day in time blocks, keep a personal Kanban board, and see how long you really worked. An AI assistant plans with you, and a built-in MCP server lets Claude and other AI tools add tasks and move blocks.
 
-[Download](https://github.com/shahriarpshuvo/tymbloc/releases/latest) &nbsp; [Source](https://github.com/shahriarpshuvo/tymbloc) &nbsp; [See all features](https://shahriarpshuvo.github.io/tymbloc/)
+**[Download](https://github.com/shahriarpshuvo/tymbloc/releases/latest)** &nbsp; [Source](https://github.com/shahriarpshuvo/tymbloc) &nbsp; [See all features](https://shahriarpshuvo.github.io/tymbloc/)
+
+## Most read on my blog
+
+<!-- posts -->
+<a href="https://shuvo.dev/blogs/setting-up-openclaw-on-raspberry-pi-as-an-always-on-ai-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-1-dark.svg"><img src="assets/post-1-light.svg" width="416" alt="Setting Up OpenClaw on Raspberry Pi as an Always-On AI Agent, 5,668 views"></picture></a>
+<a href="https://shuvo.dev/blogs/scaling-tailwind-css-components-with-tailwind-merge-and-cva"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-2-dark.svg"><img src="assets/post-2-light.svg" width="416" alt="Scaling Tailwind CSS Components with tailwind-merge and cva, 5,666 views"></picture></a>
+<a href="https://shuvo.dev/blogs/designing-a-clickable-card-designing-with-semantic-html-in-mind"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-3-dark.svg"><img src="assets/post-3-light.svg" width="416" alt="Designing a Clickable Card with Semantic HTML in Mind, 5,470 views"></picture></a>
+<a href="https://shuvo.dev/blogs/why-you-should-migrate-from-nextjs-14-to-nextjs-16"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-4-dark.svg"><img src="assets/post-4-light.svg" width="416" alt="Why You Should Migrate from Next.js 14 to Next.js 16, 4,730 views"></picture></a>
+<a href="https://shuvo.dev/blogs/how-to-self-host-nextjs-with-dokploy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-5-dark.svg"><img src="assets/post-5-light.svg" width="416" alt="How to Self-Host Next.js with Dokploy, 4,670 views"></picture></a>
+<a href="https://shuvo.dev/blogs/ambient-ai-in-ux-design-building-invisible-interfaces"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-6-dark.svg"><img src="assets/post-6-light.svg" width="416" alt="Ambient AI in UX Design: Building Invisible Interfaces, 4,654 views"></picture></a>
+<!-- /posts -->
+
+[Read all posts](https://shuvo.dev/blogs)
 
 ## More open source
 
-| Project | What it does |
-|---|---|
-| [localrun](https://github.com/mindantic/localrun) | Runs local projects on real `.test` addresses with HTTPS |
-| [build-skill](https://github.com/mindantic/build-skill) | Takes a project from spec to QA in Claude Code |
-| [vercel-mauth](https://github.com/mindantic/vercel-mauth) | Uses several Vercel accounts on one machine and picks the right one for each project |
-| [kuma](https://github.com/mindantic/kuma) | Watches your AI coding sessions from the menu bar and reads you short briefings |
-| [obsidian-excalidraw-journal](https://github.com/shahriarpshuvo/obsidian-excalidraw-journal) | Paged notebooks for Excalidraw drawings in Obsidian |
+<!-- projects -->
+<a href="https://github.com/mindantic/localrun"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg"><img src="assets/project-1-light.svg" width="416" alt="localrun: Runs local projects on real .test addresses with HTTPS that just works."></picture></a>
+<a href="https://github.com/mindantic/build-skill"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg"><img src="assets/project-2-light.svg" width="416" alt="build-skill: Takes a project from spec to QA in Claude Code, with gates for detail and handoff."></picture></a>
+<a href="https://github.com/mindantic/kuma"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg"><img src="assets/project-3-light.svg" width="416" alt="kuma: Watches your AI coding sessions from the menu bar and reads you short briefings."></picture></a>
+<a href="https://github.com/mindantic/vercel-mauth"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg"><img src="assets/project-4-light.svg" width="416" alt="vercel-mauth: Several Vercel accounts on one machine, with the right one picked per project."></picture></a>
+<a href="https://github.com/shahriarpshuvo/obsidian-excalidraw-journal"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-5-dark.svg"><img src="assets/project-5-light.svg" width="416" alt="excalidraw-journal: Paged notebooks for Excalidraw drawings in Obsidian, in one script."></picture></a>
+<a href="https://github.com/mindantic/claude-plugins"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-6-dark.svg"><img src="assets/project-6-light.svg" width="416" alt="claude-plugins: A plugin marketplace for Claude Code, from writing to outreach."></picture></a>
+<!-- /projects -->
 
 ## What I work with
 
-TypeScript, React, Next.js, Tailwind CSS, Node.js, Swift and SwiftUI, Python, Figma, the Claude API and MCP.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-typescript-dark.svg"><img src="assets/tool-typescript-light.svg" height="46" alt="TypeScript"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-react-dark.svg"><img src="assets/tool-react-light.svg" height="46" alt="React"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-nextdotjs-dark.svg"><img src="assets/tool-nextdotjs-light.svg" height="46" alt="Next.js"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-tailwindcss-dark.svg"><img src="assets/tool-tailwindcss-light.svg" height="46" alt="Tailwind CSS"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-nodedotjs-dark.svg"><img src="assets/tool-nodedotjs-light.svg" height="46" alt="Node.js"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-swift-dark.svg"><img src="assets/tool-swift-light.svg" height="46" alt="Swift"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-python-dark.svg"><img src="assets/tool-python-light.svg" height="46" alt="Python"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-figma-dark.svg"><img src="assets/tool-figma-light.svg" height="46" alt="Figma"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-claude-dark.svg"><img src="assets/tool-claude-light.svg" height="46" alt="Claude"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-modelcontextprotocol-dark.svg"><img src="assets/tool-modelcontextprotocol-light.svg" height="46" alt="MCP"></picture>
 
-If one of these tools helps you, a star helps other people find it.
+## Stay in touch
+
+New tools and posts come out often. Press **Follow** at the top of this page to hear about them, and give a star to anything that helps you.
