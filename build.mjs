@@ -115,10 +115,10 @@ function drawProject(color, [, name, about, kind, tint]) {
   return svg(416, 146, `${name}: ${about}`, ["serif", "sans"], `${frame(409, 136, color)}${text(24, 40, 19, "serif", color.ink, name)}${lines.map((line, index) => text(24, 66 + index * 21, 15, "sans", color.soft, line)).join("")}<circle cx="29" cy="112" r="5" fill="${tint}"/>${text(42, 117, 13, "sans", color.soft, kind)}${icon("l:arrow-up-right", 369, 26, 16, color.soft)}`);
 }
 
-function drawDashboard(color, data, small) {
-  const width = small ? 412 : 846;
-  const height = small ? 576 : 348;
-  const left = small ? 24 : 32;
+function drawDashboard(color, data) {
+  const width = 846;
+  const height = 348;
+  const left = 32;
   const stats = [
     [number(data.total), "contributions in a year"],
     [number(data.streak), "days in a row"],
@@ -127,15 +127,15 @@ function drawDashboard(color, data, small) {
   ];
   const statMarkup = stats
     .map(([value, label], index) => {
-      const x = left + (small ? (index % 2) * 188 : index * 200);
-      const y = small ? 54 + Math.floor(index / 2) * 74 : 60;
-      return text(x, y, small ? 26 : 30, "serif", index ? color.ink : color.accent, value) + text(x, y + 24, 14, "sans", color.soft, label);
+      const x = left + index * 200;
+      const y = 60;
+      return text(x, y, 30, "serif", index ? color.ink : color.accent, value) + text(x, y + 24, 14, "sans", color.soft, label);
     })
     .join("");
-  const cut = small ? 176 : 112;
-  const plot = small ? 364 : 528;
-  const base = cut + (small ? 160 : 184);
-  const tall = small ? 100 : 124;
+  const cut = 112;
+  const plot = 528;
+  const base = cut + 184;
+  const tall = 124;
   const step = plot / data.weeks.length;
   const bars = data.weeks
     .map((week, index) => {
@@ -147,24 +147,66 @@ function drawDashboard(color, data, small) {
   const months = data.weeks
     .map((week, index) => ({ index, name: month(week.start), changed: index && month(week.start) !== month(data.weeks[index - 1].start) }))
     .filter((entry) => entry.changed && entry.index < data.weeks.length - 2)
-    .filter((entry, index) => !small || index % 2 === 0)
     .map((entry) => text((left + entry.index * step).toFixed(1), base + 22, 12, "sans", color.soft, entry.name))
     .join("");
-  const side = small ? left : 620;
-  const first = small ? 420 : cut + 46;
+  const side = 620;
+  const first = cut + 46;
   const most = Math.max(...data.weekdays.map((day) => day.average));
   const rows = data.weekdays
     .map((day, index) => {
-      const y = first + index * (small ? 19 : 21);
-      const size = Math.max(2, (day.average / most) * (small ? 270 : 118));
+      const y = first + index * 21;
+      const size = Math.max(2, (day.average / most) * 118);
       return `${text(side, y + 11, 12, "sans", color.soft, day.name)}<rect x="${side + 38}" y="${y}" width="${size.toFixed(1)}" height="13" rx="2" fill="${color.bar}"/>${text((side + 46 + size).toFixed(1), y + 11, 12, "sans", color.ink, number(day.average))}`;
     })
     .join("");
-  const legend = small ? left + 246 : left + plot - 106;
+  const legend = left + plot - 106;
   const rule = `stroke="${color.line}" stroke-dasharray="4 3"`;
   return svg(width, height, `${stats[0][0]} GitHub contributions in the last year, with a streak of ${data.streak} days`, ["serif", "sans", "bold"], `${frame(width, height, color)}${statMarkup}
 <line x1="0" x2="${width}" y1="${cut}" y2="${cut}" ${rule}/>${text(left, cut + 31, 14, "bold", color.ink, "Contributions per week")}<rect x="${legend}" y="${cut + 21}" width="10" height="10" rx="2" fill="${color.now}"/>${text(legend + 16, cut + 30, 12, "sans", color.soft, "This week so far")}${bars}<line x1="${left}" x2="${left + plot}" y1="${base + 0.5}" y2="${base + 0.5}" stroke="${color.line}"/>${months}
-${small ? `<line x1="0" x2="${width}" y1="376" y2="376" ${rule}/>` : `<line x1="590" x2="590" y1="${cut}" y2="${height}" ${rule}/>`}${text(side, small ? 407 : cut + 31, 14, "bold", color.ink, "Average per weekday")}${rows}`);
+<line x1="590" x2="590" y1="${cut}" y2="${height}" ${rule}/>${text(side, cut + 31, 14, "bold", color.ink, "Average per weekday")}${rows}`);
+}
+
+function drawSmallDashboard(color, data) {
+  const width = 360;
+  const height = 172;
+  const left = 18;
+  const base = 142;
+  const tall = 44;
+  const rule = `stroke="${color.line}" stroke-dasharray="4 3"`;
+  const stats = [
+    [number(data.total), "in a year", 0],
+    [number(data.streak), "day streak", 92],
+    [number(data.active), "active days", 172],
+    [number(data.busiest), "best week", 258],
+  ];
+  const statMarkup = stats
+    .map(([value, label, x], index) => text(left + x, 31, 18, "serif", index ? color.ink : color.accent, value) + text(left + x, 47, 12, "sans", color.soft, label))
+    .join("");
+  const step = 196 / data.weeks.length;
+  const bars = data.weeks
+    .map((week, index) => {
+      const size = week.total ? Math.max(2, (week.total / data.busiest) * tall) : 1;
+      const fill = index === data.weeks.length - 1 ? color.now : color.bar;
+      return `<rect x="${(left + index * step).toFixed(1)}" y="${(base - size).toFixed(1)}" width="${(step - 1).toFixed(1)}" height="${size.toFixed(1)}" fill="${fill}"/>`;
+    })
+    .join("");
+  const months = data.weeks
+    .map((week, index) => ({ index, name: month(week.start), changed: index && month(week.start) !== month(data.weeks[index - 1].start) }))
+    .filter((entry) => entry.changed && entry.index < data.weeks.length - 5)
+    .filter((entry, index) => index % 3 === 0)
+    .map((entry) => text((left + entry.index * step).toFixed(1), base + 15, 11, "sans", color.soft, entry.name))
+    .join("");
+  const most = Math.max(...data.weekdays.map((day) => day.average));
+  const days = data.weekdays
+    .map((day, index) => {
+      const x = 246 + index * 14;
+      const size = Math.max(2, (day.average / most) * tall);
+      return `<rect x="${x}" y="${(base - size).toFixed(1)}" width="10" height="${size.toFixed(1)}" rx="1" fill="${color.bar}"/>${text(x + 5, base + 15, 11, "sans", color.soft, day.name[0], 'text-anchor="middle"')}`;
+    })
+    .join("");
+  return svg(width, height, `${stats[0][0]} GitHub contributions in the last year, with a streak of ${data.streak} days`, ["serif", "sans", "bold"], `${frame(width, height, color)}${statMarkup}
+<line x1="0" x2="${width}" y1="60" y2="60" ${rule}/><line x1="230" x2="230" y1="60" y2="${height}" ${rule}/>
+${text(left, 81, 12, "bold", color.ink, "Per week")}<rect x="143" y="72" width="9" height="9" rx="2" fill="${color.now}"/>${text(157, 81, 11, "sans", color.soft, "This week")}${bars}${months}${text(246, 81, 12, "bold", color.ink, "Per weekday")}${days}`);
 }
 
 const month = (date) => new Date(`${date}T00:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
@@ -238,8 +280,8 @@ for (const [name, label, tint] of tools) save(`tool-${name}`, (color) => drawBut
 projects.forEach((project, index) => save(`project-${index + 1}`, (color) => drawProject(color, project)));
 
 const activity = await loadActivity();
-save("dashboard", (color) => drawDashboard(color, activity, false));
-save("dashboard-small", (color) => drawDashboard(color, activity, true));
+save("dashboard", (color) => drawDashboard(color, activity));
+save("dashboard-small", (color) => drawSmallDashboard(color, activity));
 save("link-followers", (color) => drawButton(color, `${number(activity.followers)} followers`, "l:users"));
 
 let readme = readFileSync("README.md", "utf8");
