@@ -11,13 +11,24 @@
 
 <sub>Most of this work is in private repositories. <a href="build.mjs">One script</a> redraws everything here once a day.</sub>
 
-## Tymbloc
+## Mac apps I made
 
-<a href="https://shahriarpshuvo.github.io/tymbloc/"><img src="assets/tymbloc.png" width="100%" alt="Tymbloc: a Kanban board, a calendar of time blocks and the menu bar timer"></a>
-
-A free, open source planner for the Mac menu bar. Plan the day in time blocks, keep a personal Kanban board, and see how long you really worked. An AI assistant plans with you, and a built-in MCP server lets Claude and other AI tools add tasks and move blocks.
-
-**[Download](https://github.com/shahriarpshuvo/tymbloc/releases/latest)** &nbsp; [Source](https://github.com/shahriarpshuvo/tymbloc) &nbsp; [See all features](https://shahriarpshuvo.github.io/tymbloc/)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shahriarpshuvo.github.io/tymbloc/"><img src="assets/tymbloc.png" width="100%" alt="Tymbloc: a Kanban board, a calendar of time blocks and the menu bar timer"></a>
+      <h3>Tymbloc</h3>
+      <p>A free, open source planner for the Mac menu bar. Plan the day in time blocks, keep a personal Kanban board, and see how long you really worked. Claude and other AI tools can plan with you.</p>
+      <p><a href="https://github.com/shahriarpshuvo/tymbloc/releases/latest"><b>Download</b></a> &nbsp; <a href="https://github.com/shahriarpshuvo/tymbloc">Source</a> &nbsp; <a href="https://shahriarpshuvo.github.io/tymbloc/">Website</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shahriarpshuvo.github.io/menu-bar-deadline/"><img src="assets/deadline.png" width="100%" alt="Deadline: three tasks with the time left on each, and the window for setting a deadline"></a>
+      <h3>Deadline</h3>
+      <p>A free, open source countdown for the Mac menu bar. Set the day and time your work is due and always see how long is left. Reminders come closer together near the end, and a voice tells you when time is up.</p>
+      <p><a href="https://github.com/shahriarpshuvo/menu-bar-deadline/releases/latest"><b>Download</b></a> &nbsp; <a href="https://github.com/shahriarpshuvo/menu-bar-deadline">Source</a> &nbsp; <a href="https://shahriarpshuvo.github.io/menu-bar-deadline/">Website</a></p>
+    </td>
+  </tr>
+</table>
 
 ## Most read on my blog
 
