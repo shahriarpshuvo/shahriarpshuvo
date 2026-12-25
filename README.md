@@ -33,12 +33,12 @@
 ## Most read on my blog
 
 <!-- posts -->
-<a href="https://shuvo.dev/blogs/scaling-tailwind-css-components-with-tailwind-merge-and-cva"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-1-dark.svg"><img src="assets/post-1-light.svg" width="416" alt="Scaling Tailwind CSS Components with tailwind-merge and cva, 5,680 views"></picture></a>
-<a href="https://shuvo.dev/blogs/setting-up-openclaw-on-raspberry-pi-as-an-always-on-ai-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-2-dark.svg"><img src="assets/post-2-light.svg" width="416" alt="Setting Up OpenClaw on Raspberry Pi as an Always-On AI Agent, 5,676 views"></picture></a>
+<a href="https://shuvo.dev/blogs/scaling-tailwind-css-components-with-tailwind-merge-and-cva"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-1-dark.svg"><img src="assets/post-1-light.svg" width="416" alt="Scaling Tailwind CSS Components with tailwind-merge and cva, 5,684 views"></picture></a>
+<a href="https://shuvo.dev/blogs/setting-up-openclaw-on-raspberry-pi-as-an-always-on-ai-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-2-dark.svg"><img src="assets/post-2-light.svg" width="416" alt="Setting Up OpenClaw on Raspberry Pi as an Always-On AI Agent, 5,678 views"></picture></a>
 <a href="https://shuvo.dev/blogs/designing-a-clickable-card-designing-with-semantic-html-in-mind"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-3-dark.svg"><img src="assets/post-3-light.svg" width="416" alt="Designing a Clickable Card with Semantic HTML in Mind, 5,478 views"></picture></a>
-<a href="https://shuvo.dev/blogs/why-you-should-migrate-from-nextjs-14-to-nextjs-16"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-4-dark.svg"><img src="assets/post-4-light.svg" width="416" alt="Why You Should Migrate from Next.js 14 to Next.js 16, 4,740 views"></picture></a>
+<a href="https://shuvo.dev/blogs/why-you-should-migrate-from-nextjs-14-to-nextjs-16"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-4-dark.svg"><img src="assets/post-4-light.svg" width="416" alt="Why You Should Migrate from Next.js 14 to Next.js 16, 4,742 views"></picture></a>
 <a href="https://shuvo.dev/blogs/how-to-self-host-nextjs-with-dokploy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-5-dark.svg"><img src="assets/post-5-light.svg" width="416" alt="How to Self-Host Next.js with Dokploy, 4,672 views"></picture></a>
-<a href="https://shuvo.dev/blogs/ambient-ai-in-ux-design-building-invisible-interfaces"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-6-dark.svg"><img src="assets/post-6-light.svg" width="416" alt="Ambient AI in UX Design: Building Invisible Interfaces, 4,656 views"></picture></a>
+<a href="https://shuvo.dev/blogs/ambient-ai-in-ux-design-building-invisible-interfaces"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/post-6-dark.svg"><img src="assets/post-6-light.svg" width="416" alt="Ambient AI in UX Design: Building Invisible Interfaces, 4,658 views"></picture></a>
 <!-- /posts -->
 
 [Read all posts](https://shuvo.dev/blogs)
